@@ -21,7 +21,7 @@ Defines the maximum size of the data volume. It is used to store guest images wh
 Defines the amount of free space left in the LVM volume group pve. This is required for LVM Snapshots.
 
 ## Current Config on WD Blue SN500 NVMe SSD
-hdsize: 465GB
-swapsize: 4GB
-maxvz: 400GB
-Hostname: pve.home.lan
+* hdsize: 465GB
+* swapsize: 4GB
+* maxvz: 400GB
+* Hostname: pve.home.lan
