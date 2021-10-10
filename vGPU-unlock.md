@@ -50,10 +50,10 @@ git clone https://github.com/rupansh/vgpu_unlock_5.12.git
 ```
 Keep in mind when following the steps in the README.md, download these couple of patches and apply it
 ```
+# proxmox 7.0 requires these patches, otherwise don't use this
 wget https://raw.githubusercontent.com/wvthoog/nvidia_vgpu_proxmox_7/main/nv-caps.patch
 wget https://raw.githubusercontent.com/wvthoog/nvidia_vgpu_proxmox_7/main/nv-frontend.patch
 wget https://raw.githubusercontent.com/wvthoog/nvidia_vgpu_proxmox_7/main/nvidia-vgpu-vfio.patch
-patch -p0 < ../twelve.patch
 patch -p0 < ../nv-caps.patch
 patch -p0 < ../nv-frontend.patch
 patch -p0 < ../nvidia-vgpu-vfio.patch
