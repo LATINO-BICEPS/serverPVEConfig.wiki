@@ -25,3 +25,4 @@ Defines the amount of free space left in the LVM volume group pve. This is requi
 * swapsize: 4GB
 * maxvz: 400GB
 * Hostname: pve.home.lan
+Refer to [this](https://linoxide.com/how-extend-resize-lvm-partition-linux/) to resize the volumes down the line.
