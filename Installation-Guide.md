@@ -12,10 +12,10 @@
 Defines the size of the swap volume. Recommended to set to a quarter of total RAM (4GB swap for 16GB RAM).
 
 ## maxroot 
-Defines the maximum size of the root volume, which stores the operation system.
+Defines the maximum size of the root volume, which stores the operation system and also ISOs.
 
 ## maxvz
-Defines the maximum size of the data volume. It is used to store guest images which is mounted in /var/lib/vz.
+Defines the maximum size of the data volume. It is used to store guest images (VM data) which is mounted in /var/lib/vz.
 
 ## minfree
 Defines the amount of free space left in the LVM volume group pve. This is required for LVM Snapshots.
@@ -24,5 +24,6 @@ Defines the amount of free space left in the LVM volume group pve. This is requi
 * hdsize: 465GB
 * swapsize: 4GB
 * maxvz: 400GB
+* maxroot: 50GB
 * Hostname: pve.home.lan
 Refer to [this](https://linoxide.com/how-extend-resize-lvm-partition-linux/) to resize the volumes down the line.
