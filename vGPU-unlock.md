@@ -1,6 +1,7 @@
+***
 # References
 Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit) and vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock).
-
+***
 # BIOS Settings
 It should already be enabled but for clarity, these should be enabled:
 * Intel VT-x/AMD-V, virtualization support
@@ -27,18 +28,30 @@ Blacklist Nvidia drivers on host by editing `/etc/modprobe.d/blacklist.conf`
 ```
 blacklist nouveau
 ```
-Save the changes once more
+Save the changes once more and reboot
 ```
 update-initramfs -u -k all
+reboot
 ```
-Reboot and check dmesg output if IOMMU is indeed enabled
+Check dmesg output to see if IOMMU is indeed enabled
 ```
 dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 ```
 
-# Unlocking vGPU Functionality
+***
+# Unlocking vGPU Functionality on Proxmox 6.4
+`uname -r` shows current kernel version of `5.4.140-1-pve`. (Updated as of 10/11/21)
 
-As a quick aside, `uname -r` shows current kernel version. This is important as this guide is being made on kernel version 5.11 based on [this](https://github.com/rupansh/vgpu_unlock_5.12).
+## Dependencies
+
+
+
+
+***
+# Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
+Quick note, this is an incomplete guide as I never got this to work. Instead I reverted back to working on Proxmox 6.4. This section is kept for the sake of documentation.
+
+`uname -r` shows current kernel version. This is important as this guide is being made on kernel version 5.11 based on [this](https://github.com/rupansh/vgpu_unlock_5.12). This [blogpost](https://wvthoog.nl/proxmox-7-vgpu/#Dependencies) may also prove useful.
 
 Install required dependencies first
 ```
@@ -58,4 +71,4 @@ patch -p0 < ../nv-caps.patch
 patch -p0 < ../nv-frontend.patch
 patch -p0 < ../nvidia-vgpu-vfio.patch
 ```
-#
+***
