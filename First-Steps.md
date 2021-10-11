@@ -1,8 +1,11 @@
 # Proxmox VE No-Subscription Repository
-Applicable as of Proxmox 7.0. For later reference check [Package Repositories](https://pve.proxmox.com/wiki/Package_Repositories).
+For later reference check [Package Repositories](https://pve.proxmox.com/wiki/Package_Repositories).
 1. Append this line to `/etc/apt/sources.list`
 ```
+# pve 7.x
 deb http://download.proxmox.com/debian/pve bullseye pve-no-subscription
+# pve 6.x
+deb http://download.proxmox.com/debian buster pve-no-subscription
 ```
 2. Comment out the enterprise repository in `/etc/apt/sources.list.d/pve-enterprise.list`
 ```
