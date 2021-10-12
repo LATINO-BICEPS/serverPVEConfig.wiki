@@ -42,9 +42,22 @@ dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 # Unlocking vGPU Functionality on Proxmox 6.4
 `uname -r` shows current kernel version of `5.4.140-1-pve`. (Updated as of 10/11/21)
 
-## Dependencies
-
-
+Install required dependencies first (Ensure that kernel headers match current version)
+```
+apt-get -y install python3-pip dkms git pve-headers-5.4.140-1-pve
+```
+```
+pip3 install frida
+```
+First `cd /opt` then clone the repository
+```
+git clone https://github.com/DualCoder/vgpu_unlock.git 
+```
+Make whole folder executable
+```
+chmod -R +x vgpu_unlock
+```
+Follow the installation instructions outlined in the [README.md](https://github.com/DualCoder/vgpu_unlock#readme)
 
 
 ***
@@ -72,3 +85,5 @@ patch -p0 < ../nv-frontend.patch
 patch -p0 < ../nvidia-vgpu-vfio.patch
 ```
 ***
+# License Bypass
+Refer to [this](https://github.com/KrutavShah/vGPU_LicenseBypass).
