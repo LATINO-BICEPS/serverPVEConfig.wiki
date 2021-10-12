@@ -1,6 +1,6 @@
 ***
 # References
-Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit) and vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock). Resources for download [here](https://mega.nz/folder/xhxmFIwS#plgmwukDdylDAKUa_-qygg/folder/9xQyjBYZ).
+Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit), vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock), [Craft Computing's Video](https://www.youtube.com/watch?v=cPrOoeMxzu0&t=802s) and his [writeups](https://drive.google.com/drive/folders/15hGRYQGB69pES2GyUR9Q2zHVvEAVHxDa). Resources for download [here] (https://mega.nz/folder/xhxmFIwS#plgmwukDdylDAKUa_-qygg/folder/9xQyjBYZ). RHEL instructions on [setting up vGPU profiles](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/assembly_managing-gpu-devices-in-virtual-machines_configuring-and-managing-virtualization#proc_obtaining-nvidia-vgpu-information-about-your-system_assembly_managing-nvidia-vgpu-devices).
 ***
 # BIOS Settings
 It should already be enabled but for clarity, these should be enabled:
@@ -42,6 +42,13 @@ dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 # Unlocking vGPU Functionality on Proxmox 6.4
 `uname -r` shows current kernel version of `5.4.140-1-pve`. Using `NVIDIA-Linux-x86_64-460.32.04-vgpu-kvm.run` drivers as well. Replace relevant variables as necessary. (Updated as of 10/11/21)
 
+## Server Specifications Used in Guide
+* Ryzen 5 3600
+* ZOTAC GeForce® GTX 1080 Ti AMP Edition 11GB
+* A-DATA XPG Gammix DDR4 16GB 3200MHz RAM
+* TUF B450M-PLUS GAMING
+
+## Dependencies
 Install required dependencies first (Ensure that kernel headers match current version)
 ```
 apt-get -y install python3-pip dkms git pve-headers-5.4.140-1-pve
@@ -55,6 +62,7 @@ wget http://ftp.br.debian.org/debian/pool/main/m/mdevctl/mdevctl_0.81-1_all.deb
 ```
 dpkg -i mdevctl_0.81-1_all.deb
 ```
+## Installation
 First `cd /opt` then clone the repository
 ```
 git clone https://github.com/DualCoder/vgpu_unlock.git 
@@ -99,19 +107,21 @@ Finally, reboot
 ```
 reboot
 ```
-## Verify it works
+## Verifying that it works
 Check if there are any errors upon boot
 ```
 journalctl -u nvidia-vgpu-mgr
 ```
-View `dmesg` output for PCI bus address
+View `dmesg` output for PCI Bus Address
 ```
-# 0000:07:00.0 is what we are looking for
+# 0000:07:00.0 is the required PCI Bus Address
 [6.295544] NVRM: GPU at 0000:07:00.0 has software scheduler DISABLED with policy BEST_EFFORT.
 ```
-Alternatively, run `./nvidia-smi`
+Alternatively, run `nvidia-smi`:
 ```
-# 00000000:07:00.0 
+***
+# 00000000:07:00.0 is the required PCI Bus Address but with only 4 leading zeros
+# In other words 00000000:07:00.0 ---> 0000:07:00.0
 +-----------------------------------------------------------------------------+
 | NVIDIA-SMI 460.32.04    Driver Version: 460.32.04    CUDA Version: N/A      |
 |-------------------------------+----------------------+----------------------+
@@ -132,6 +142,98 @@ Alternatively, run `./nvidia-smi`
 |  No running processes found                                                 |
 +-----------------------------------------------------------------------------+
 ```
+***
+## Creating the vGPU Profiles
+List out available vGPU profiles with `mdevctl types`
+```
+# P40-Q profiles modified for 1080ti 11GB specifically
+# I have added "[Reserved Host]" displaying how much vRAM would be left for the host in case instances are fully saturated
+# This may be valuable depending on whether or not the host will be using merged drivers to allow display output
+nvidia-46
+  Available instances: 11
+  [Reserved Host]: 0GB
+  Device API: vfio-pci
+  Name: GRID P40-1Q
+  Description: num_heads=4, frl_config=60, framebuffer=1024M, max_resolution=5120x2880, max_instance=24
+nvidia-47
+  Available instances: 5
+  [Reserved Host]: 1GB
+  Device API: vfio-pci
+  Name: GRID P40-2Q
+  Description: num_heads=4, frl_config=60, framebuffer=2048M, max_resolution=7680x4320, max_instance=12
+nvidia-48
+  Available instances: 3
+  [Reserved Host]: 2GB
+  Device API: vfio-pci
+  Name: GRID P40-3Q
+  Description: num_heads=4, frl_config=60, framebuffer=3072M, max_resolution=7680x4320, max_instance=8
+nvidia-49
+  Available instances: 2
+  [Reserved Host]: 3GB
+  Device API: vfio-pci
+  Name: GRID P40-4Q
+  Description: num_heads=4, frl_config=60, framebuffer=4096M, max_resolution=7680x4320, max_instance=6
+nvidia-50
+  Available instances: 1
+  [Reserved Host]: 5GB
+  Device API: vfio-pci
+  Name: GRID P40-6Q
+  Description: num_heads=4, frl_config=60, framebuffer=6144M, max_resolution=7680x4320, max_instance=4
+nvidia-51
+  Available instances: 1
+  [Reserved Host]: 3GB
+  Device API: vfio-pci
+  Name: GRID P40-8Q
+  Description: num_heads=4, frl_config=60, framebuffer=8192M, max_resolution=7680x4320, max_instance=3
+```
+We require the PCI Bus Address, an identifier for the vGPU and sets of UUIDs for the VMs. In this configuration, I want to run 2 VMs so I have to choose `nvidia-49`as my vGPU profile. This means I need to generate 2 UUIDs for each of the VMs. UUIDs can be generated on [UUIDGenerator](https://www.uuidgenerator.net/). UUIDv1/UUIDv4 does not really matter as the chances of collision is virtually 0 in such a small application space.
+```
+# current config
+VM1: 1c1f3da7-b3c2-48f5-b948-9635f6797cad
+VM2: b24bb001-5f03-4e94-a5c6-63488b8adbb9
+PCI Bus Address: 0000:07:00.0
+vGPU Profile: nvidia-49
+```
+Create a mediated device (mdev) of the vGPU profile `nvidia-49` on the "NVIDIA TESLA P40" (1080ti) that runs on the PCI Bus Address `0000:07:00.0`:
+```
+mdevctl start -u 1c1f3da7-b3c2-48f5-b948-9635f6797cad -p 0000:07:00.0 --type nvidia-49
+mdevctl start -u b24bb001-5f03-4e94-a5c6-63488b8adbb9 -p 0000:07:00.0 --type nvidia-49
+
+# to stop a mdev 
+mdevctl list
+mdevctl stop -u $UUID
+```
+Make the mediated device persistent:
+```
+mdevctl define --auto --uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
+mdevctl define --auto --uuid b24bb001-5f03-4e94-a5c6-63488b8adbb9
+
+# to undefine it by its UUID
+mdevctl undefine -u $UUID
+# to undefine everything on GPU
+mdevctl undefine -p $PCI_Bus_Address
+```
+The mdev needs to be initialized on startup every time. Run a cronjob that runs this script on startup:
+```
+# save in /root/startmdev.sh
+#!/bin/bash
+mdevctl start -u 1c1f3da7-b3c2-48f5-b948-9635f6797cad -p 0000:07:00.0 --type nvidia-49
+mdevctl start -u b24bb001-5f03-4e94-a5c6-63488b8adbb9 -p 0000:07:00.0 --type nvidia-49
+```
+Make it executable:
+```
+chmod +x startmdev.sh
+```
+Run `crontab -e` then append the following:
+
+```
+@reboot /root/startmdev.sh
+```
+
+
+
+
+
 ***
 # Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
 Quick note, this is an incomplete guide as I never got this to work. Instead I reverted back to working on Proxmox 6.4. This section is kept for the sake of documentation.
