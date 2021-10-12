@@ -99,12 +99,39 @@ Finally, reboot
 ```
 reboot
 ```
+## Verify it works
 Check if there are any errors upon boot
 ```
 journalctl -u nvidia-vgpu-mgr
 ```
-***
+View `dmesg` output for PCI bus address
+```
+# 0000:07:00.0 is what we are looking for
+[6.295544] NVRM: GPU at 0000:07:00.0 has software scheduler DISABLED with policy BEST_EFFORT.
+```
+Alternatively, run `./nvidia-smi`
+```
+# 00000000:07:00.0 
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 460.32.04    Driver Version: 460.32.04    CUDA Version: N/A      |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|                               |                      |               MIG M. |
+|===============================+======================+======================|
+|   0  GeForce GTX 108...  On   | 00000000:07:00.0 Off |                  N/A |
+|  0%   47C    P8    28W / 320W |     28MiB / 11260MiB |      0%      Default |
+|                               |                      |                  N/A |
++-------------------------------+----------------------+----------------------+
 
++-----------------------------------------------------------------------------+
+| Processes:                                                                  |
+|  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
+|        ID   ID                                                   Usage      |
+|=============================================================================|
+|  No running processes found                                                 |
++-----------------------------------------------------------------------------+
+```
 ***
 # Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
 Quick note, this is an incomplete guide as I never got this to work. Instead I reverted back to working on Proxmox 6.4. This section is kept for the sake of documentation.
