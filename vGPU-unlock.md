@@ -231,8 +231,20 @@ Run `crontab -e` then append the following:
 ```
 
 # VM Configuration
-Install the latest [virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/?C=M;O=D) first.
-![System Tab](https://imgur.com/beZyZpG)
+Download the latest [virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/?C=M;O=D) and upload it to the ISO storage in the Proxmox WebUI. Then, configure the VM as such:
+***
+![System Settings](https://i.imgur.com/beZyZpG.png?1)
+***
+![Hard Disk Settings](https://i.imgur.com/DcpmUfG.png?1)
+Side note: "Write back" as cache option for best performance is recommended [here](https://pve.proxmox.com/wiki/Windows_10_guest_best_practices)
+***
+![Network Settings](https://i.imgur.com/eJ4O7od.png)
+***
+Attach the ISO as a CD/DVD Drive and start the VM. When loading in drivers, navigate to the CDROM and install the following drivers:
+* Hard Disk: vioscsi\w10\amd64
+* Network: NetKVM\w10\amd64
+* Memory Ballooning: Balloon\w10\amd64 
+
 
 
 
