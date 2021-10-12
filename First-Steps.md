@@ -40,3 +40,48 @@ void({ //Ext.Msg.show({
 ```
 systemctl restart pveproxy.service
 ```
+# Setup SSH
+## Client
+Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally. Then, add the private key to Pageant.
+
+## Host
+Install the SSH Server.
+```
+sudo apt install openssh-server
+```
+
+Enable the SSH service.
+```
+sudo service ssh enable
+sudo service ssh start
+```
+
+Paste the public key into authorized_keys in the user's home folder.
+```
+sudo vim ~/.ssh/authorized_keys
+```
+
+Set the appropriate permissions for both the directory and the file.
+```
+chmod 644 ~/.ssh/authorized_keys
+chmod 700 ~/.ssh/
+```
+Disable clear text passwords to login through SSH Keys only.
+```
+sudo vim /etc/ssh/sshd_config
+```
+Modify these settings
+```
+PasswordAuthentication no
+PubkeyAuthentication yes
+```
+Restart SSH
+```
+sudo systemctl restart ssh
+sudo systemctl restart sshd
+```
+
+# Change Time Zone on Ubuntu
+```
+sudo dpkg-reconfigure tzdata
+```
