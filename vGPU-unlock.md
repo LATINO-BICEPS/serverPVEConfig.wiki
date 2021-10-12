@@ -230,6 +230,10 @@ Run `crontab -e` then append the following:
 @reboot /root/startmdev.sh
 ```
 
+# VM Configuration
+Install the latest [virtio-win.iso](https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/archive-virtio/?C=M;O=D) first.
+![System Tab](https://imgur.com/beZyZpG)
+
 
 
 
