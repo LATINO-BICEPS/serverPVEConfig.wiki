@@ -70,10 +70,10 @@ Copy the vGPU.run file into the `vgpu_unlock` directory and install the NVIDIA G
 Modify `/lib/systemd/system/nvidia-vgpud.service` and `/lib/systemd/system/nvidia-vgpu-mgr.service` to use `vgpu_unlock` as the executable
 ```
 # example
-ExecStart=/opt/vgpu_unlock /usr/bin/nvidia-vgpud
+ExecStart=/opt/vgpu_unlock/vgpu_unlock /usr/bin/nvidia-vgpud
 ```
 ```
-/opt/vgpu_unlock
+/opt/vgpu_unlock/vgpu_unlock
 ```
 Reload system daemons
 ```
@@ -85,7 +85,7 @@ Modify `/usr/src/nvidia-460.32.04/nvidia/os-interface.c` and add this after `#in
 ```
 Modify `/usr/src/nvidia-460.32.04/nvidia/nvidia.Kbuild` and add this at the bottom of the file
 ```
-ldflags-y += -T /opt/gpu_unlock/kern.ld
+ldflags-y += -T /opt/vgpu_unlock/kern.ld
 ```
 Remove the nvidia kernel module using dkms:
 ```
@@ -99,7 +99,10 @@ Finally, reboot
 ```
 reboot
 ```
-
+Check if there are any errors upon boot
+```
+journalctl -u nvidia-vgpu-mgr
+```
 ***
 
 ***
@@ -127,5 +130,7 @@ patch -p0 < ../nv-frontend.patch
 patch -p0 < ../nvidia-vgpu-vfio.patch
 ```
 ***
+# Custom Profiling
+Refer to [this](https://github.com/mbilker/vgpu_unlock-rs)
 # License Bypass
 Refer to [this](https://github.com/KrutavShah/vGPU_LicenseBypass).
