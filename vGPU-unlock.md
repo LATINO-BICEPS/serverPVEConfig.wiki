@@ -244,8 +244,36 @@ Attach the ISO as a CD/DVD Drive and start the VM. When loading in drivers, navi
 * Hard Disk: vioscsi\w10\amd64
 * Network: NetKVM\w10\amd64
 * Memory Ballooning: Balloon\w10\amd64 
+Before installing the Graphics Drivers, it is necessary to enable RDP and install [VBCable](https://download.vb-audio.com/Download_CABLE/VBCABLE_Driver_Pack43.zip). 
+## Spoofing the vGPU as a legitimate card 
+To avoid the whole shenanigans behind having a license server, we can make the VM think that it has a full Tesla/Quadro card - effectively bypassing the need for licensing. Whether or not it is legal is not something for me to say.
 
+As I have a 1080ti, I will need to spoof it as its equivalent Tesla/Quadro card. Based on [envytool's PCI ID Database](https://envytools.readthedocs.io/en/latest/hw/pciid.html#gp102):
 
+Product (GP102) | Device ID
+--- | ---
+1080ti | 0x1b06
+Tesla P40 | 0x1b38
+Quadro P6000 | 0x1b30
+
+```
+# current config as mentioned again for convenience
+VM1: 1c1f3da7-b3c2-48f5-b948-9635f6797cad
+VM2: b24bb001-5f03-4e94-a5c6-63488b8adbb9
+```
+
+Navigate to the corresponding VM config file in `/etc/pve/qemu-server/<VM-ID>.conf`
+Substitute the relevant values into the line below and insert this in the beginning of `<VM-ID>.conf`:
+```
+# substitute into this
+args: -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/[UUID],display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x[PCI-ID],x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid [UUID]
+
+# spoofed into a Quadro P6000 into VM1 (UUID: 1c1f3da7-b3c2-48f5-b948-9635f6797cad)
+args: -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/1c1f3da7-b3c2-48f5-b948-9635f6797cad,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
+
+# spoofed into a Tesla P40
+
+```
 
 
 
