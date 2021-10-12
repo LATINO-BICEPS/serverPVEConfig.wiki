@@ -1,6 +1,6 @@
 ***
 # References
-Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit) and vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock).
+Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit) and vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock). Resources for download [here](https://mega.nz/folder/xhxmFIwS#plgmwukDdylDAKUa_-qygg/folder/9xQyjBYZ).
 ***
 # BIOS Settings
 It should already be enabled but for clarity, these should be enabled:
@@ -40,7 +40,7 @@ dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 
 ***
 # Unlocking vGPU Functionality on Proxmox 6.4
-`uname -r` shows current kernel version of `5.4.140-1-pve`. (Updated as of 10/11/21)
+`uname -r` shows current kernel version of `5.4.140-1-pve`. Using `NVIDIA-Linux-x86_64-460.32.04-vgpu-kvm.run` drivers as well. Replace relevant variables as necessary. (Updated as of 10/11/21)
 
 Install required dependencies first (Ensure that kernel headers match current version)
 ```
@@ -48,6 +48,12 @@ apt-get -y install python3-pip dkms git pve-headers-5.4.140-1-pve
 ```
 ```
 pip3 install frida
+```
+```
+wget http://ftp.br.debian.org/debian/pool/main/m/mdevctl/mdevctl_0.81-1_all.deb
+```
+```
+dpkg -i mdevctl_0.81-1_all.deb
 ```
 First `cd /opt` then clone the repository
 ```
@@ -57,8 +63,44 @@ Make whole folder executable
 ```
 chmod -R +x vgpu_unlock
 ```
-Follow the installation instructions outlined in the [README.md](https://github.com/DualCoder/vgpu_unlock#readme)
+Copy the vGPU.run file into the `vgpu_unlock` directory and install the NVIDIA GRID vGPU driver, make sure to install it as a dkms module
+```
+./NVIDIA-Linux-x86_64-460.32.04-vgpu-kvm.run --dkms
+```
+Modify `/lib/systemd/system/nvidia-vgpud.service` and `/lib/systemd/system/nvidia-vgpu-mgr.service` to use `vgpu_unlock` as the executable
+```
+# example
+ExecStart=/opt/vgpu_unlock /usr/bin/nvidia-vgpud
+```
+```
+/opt/vgpu_unlock
+```
+Reload system daemons
+```
+systemctl daemon-reload
+```
+Modify `/usr/src/nvidia-460.32.04/nvidia/os-interface.c` and add this after `#include "nv-time.h"`
+```
+#include "/opt/vgpu_unlock/vgpu_unlock_hooks.c"
+```
+Modify `/usr/src/nvidia-460.32.04/nvidia/nvidia.Kbuild` and add this at the bottom of the file
+```
+ldflags-y += -T /opt/gpu_unlock/kern.ld
+```
+Remove the nvidia kernel module using dkms:
+```
+dkms remove -m nvidia -v 460.32.04 --all
+```
+Rebuild and reinstall the nvidia kernel module using dkms:
+```
+dkms install -m nvidia -v 460.32.04
+```
+Finally, reboot
+```
+reboot
+```
 
+***
 
 ***
 # Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
