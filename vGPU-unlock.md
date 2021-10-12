@@ -44,9 +44,11 @@ dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 
 ## Server Specifications Used in Guide
 * Ryzen 5 3600
-* ZOTAC GeForce® GTX 1080 Ti AMP Edition 11GB
+* ZOTAC GeForce® GTX 1080 Ti AMP Edition 11GB (Spoofed as Quadro P6000)
 * A-DATA XPG Gammix DDR4 16GB 3200MHz RAM
 * TUF B450M-PLUS GAMING
+* Host Drivers: NVIDIA-Linux-x86_64-450.124-vgpu-kvm.run
+* Guest Drivers: 453.10-quadro-desktop-notebook-win10-64bit-international-whql.exe 
 
 ## Dependencies
 Install required dependencies first (Ensure that kernel headers match current version)
@@ -67,52 +69,87 @@ First `cd /opt` then clone the repository
 ```
 git clone https://github.com/DualCoder/vgpu_unlock.git 
 ```
+Copy the host driver `*-vgpu-kvm.run` to `/opt/vgpu_unlock`. Download the C Version of vGPU Unlock inside the same folder too.
+```
+wget https://gist.githubusercontent.com/HiFiPhile/b3267ce1e93f15642ce3943db6e60776/raw/ab7ad3b2700b25150b1b16e9b3c4aa6d46b69099/cvgpu.c
+```
 Make whole folder executable
 ```
 chmod -R +x vgpu_unlock
 ```
+Build:
+```
+gcc -fPIC -shared -o cvgpu.o cvgpu.c
+```
+
+
 Copy the vGPU.run file into the `vgpu_unlock` directory and install the NVIDIA GRID vGPU driver, make sure to install it as a dkms module
 ```
-./NVIDIA-Linux-x86_64-460.32.04-vgpu-kvm.run --dkms
+./NVIDIA-Linux-x86_64-450.124-vgpu-kvm.run --dkms
 ```
-Modify `/lib/systemd/system/nvidia-vgpud.service` and `/lib/systemd/system/nvidia-vgpu-mgr.service` to use `vgpu_unlock` as the executable
+Append this line in these two files `/lib/systemd/system/nvidia-vgpud.service` and `/lib/systemd/system/nvidia-vgpu-mgr.service`:
 ```
 # example
-ExecStart=/opt/vgpu_unlock/vgpu_unlock /usr/bin/nvidia-vgpud
+[Service]
+Type=forking
+ExecStart=/usr/bin/nvidia-vgpud
+ExecStopPost=/bin/rm -rf /var/run/nvidia-vgpud
+Environment="LD_PRELOAD=/opt/vgpu_unlock/cvgpu.o" # <--------- 
 ```
 ```
-/opt/vgpu_unlock/vgpu_unlock
+Environment="LD_PRELOAD=/opt/vgpu_unlock/cvgpu.o"
 ```
 Reload system daemons
 ```
 systemctl daemon-reload
 ```
-Modify `/usr/src/nvidia-460.32.04/nvidia/os-interface.c` and add this after `#include "nv-time.h"`
+Modify `/usr/src/nvidia-450.124/nvidia/os-interface.c` and add this after `#include "nv-time.h"`
 ```
 #include "/opt/vgpu_unlock/vgpu_unlock_hooks.c"
 ```
-Modify `/usr/src/nvidia-460.32.04/nvidia/nvidia.Kbuild` and add this at the bottom of the file
+Modify `/usr/src/nvidia-450.124/nvidia/nvidia.Kbuild` and add this at the bottom of the file
 ```
 ldflags-y += -T /opt/vgpu_unlock/kern.ld
 ```
 Remove the nvidia kernel module using dkms:
 ```
-dkms remove -m nvidia -v 460.32.04 --all
+dkms remove -m nvidia -v 450.124 --all
 ```
 Rebuild and reinstall the nvidia kernel module using dkms:
 ```
-dkms install -m nvidia -v 460.32.04
+dkms install -m nvidia -v 450.124
 ```
 Finally, reboot
 ```
 reboot
 ```
+## Uninstallation
+This may be necessary if the combination of drivers are not good and cause the guest to keep crashing.
+
+Stop all related services:
+```
+systemctl stop nvidia-vgpud.service nvidia-vgpu-mgr.service
+```
+Reboot:
+```
+reboot
+```
+Remove the Nvidia Kernel Module using dkms:
+```
+dkms remove -m nvidia -v 450.124 --all
+```
+
 ## Verifying that it works
-Check if there are any errors upon boot
+Check if there are any errors upon boot with `journalctl -u nvidia-vgpu-mgr`
 ```
-journalctl -u nvidia-vgpu-mgr
+Oct 13 01:10:57 pve systemd[1]: Starting NVIDIA vGPU Manager Daemon...
+Oct 13 01:10:57 pve systemd[1]: Started NVIDIA vGPU Manager Daemon.
+Oct 13 01:10:57 pve bash[769]: vgpu_unlock loaded.
+Oct 13 01:10:57 pve nvidia-vgpu-mgr[769]: vgpu_unlock loaded.
+Oct 13 01:10:57 pve nvidia-vgpu-mgr[937]: vgpu_unlock loaded.
+Oct 13 01:10:58 pve nvidia-vgpu-mgr[937]: notice: vmiop_env_log: nvidia-vgpu-mgr daemon started
 ```
-View `dmesg` output for PCI Bus Address
+View `dmesg | grep NVRM` output for PCI Bus Address
 ```
 # 0000:07:00.0 is the required PCI Bus Address
 [6.295544] NVRM: GPU at 0000:07:00.0 has software scheduler DISABLED with policy BEST_EFFORT.
@@ -266,15 +303,12 @@ Navigate to the corresponding VM config file in `/etc/pve/qemu-server/<VM-ID>.co
 Substitute the relevant values into the line below and insert this in the beginning of `<VM-ID>.conf`:
 ```
 # substitute into this
-args: -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/[UUID],display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x[PCI-ID],x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid [UUID]
+args: -cpu 'host,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/[UUID],display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x[PCI-ID],x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid [UUID]
 
 # spoofed into a Quadro P6000 into VM1 (UUID: 1c1f3da7-b3c2-48f5-b948-9635f6797cad)
-args: -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/1c1f3da7-b3c2-48f5-b948-9635f6797cad,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
-
-# spoofed into a Tesla P40
-
+args: -cpu 'host,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/1c1f3da7-b3c2-48f5-b948-9635f6797cad,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
 ```
-
+Simply install the Quadro P6000 drivers [here]() and set 
 
 
 
