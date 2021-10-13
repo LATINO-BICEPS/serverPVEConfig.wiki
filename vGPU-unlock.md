@@ -303,13 +303,15 @@ Navigate to the corresponding VM config file in `/etc/pve/qemu-server/<VM-ID>.co
 Substitute the relevant values into the line below and insert this in the beginning of `<VM-ID>.conf`:
 ```
 # substitute into this
-args: -cpu 'host,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/[UUID],display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x[PCI-ID],x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid [UUID]
+args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/[UUID],display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x[PCI-ID],x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid [UUID]
 
 # spoofed into a Quadro P6000 into VM1 (UUID: 1c1f3da7-b3c2-48f5-b948-9635f6797cad)
-args: -cpu 'host,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/1c1f3da7-b3c2-48f5-b948-9635f6797cad,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
-```
-Simply install the Quadro P6000 drivers [here]() and set 
+args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/1c1f3da7-b3c2-48f5-b948-9635f6797cad,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid 1c1f3da7-b3c2-48f5-b948-9635f6797cad
 
+# spoofed into a Quadro P6000 into VM2 (UUID: b24bb001-5f03-4e94-a5c6-63488b8adbb9)
+args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/b24bb001-5f03-4e94-a5c6-63488b8adbb9,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid b24bb001-5f03-4e94-a5c6-63488b8adbb9
+```
+Simply install the Quadro P6000 drivers [here]() and you're done!
 
 
 ***
