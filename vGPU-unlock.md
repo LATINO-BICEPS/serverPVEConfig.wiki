@@ -341,3 +341,4 @@ patch -p0 < ../nvidia-vgpu-vfio.patch
 Refer to [this](https://github.com/mbilker/vgpu_unlock-rs)
 # License Bypass
 Refer to [this](https://github.com/KrutavShah/vGPU_LicenseBypass).
+Or [this](https://github.com/QiuMike/vGPU_LicenseBypass/)
