@@ -311,7 +311,7 @@ args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/d
 # spoofed into a Quadro P6000 into VM2 (UUID: b24bb001-5f03-4e94-a5c6-63488b8adbb9)
 args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/b24bb001-5f03-4e94-a5c6-63488b8adbb9,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-vendor-id=0x10de,x-pci-device-id=0x1b30,x-pci-sub-vendor-id=0x10de,x-pci-sub-device-id=0x11A0' -uuid b24bb001-5f03-4e94-a5c6-63488b8adbb9
 ```
-Simply install the Quadro P6000 drivers [here]() and you're done!
+Simply install the Quadro P6000 drivers [here](), set "Display" = none in Proxmox and you're done!
 
 
 ***
