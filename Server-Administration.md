@@ -54,7 +54,31 @@ Afterwards, enable the user with this:
 ```
 sudo smbpasswd -e root
 ```
-
+Finally, restart the `smbd` service:
+```
+systemctl restart smbd
+```
+***
+# Format New Ext4 Partition
+Adapted from this [guide](https://www.tecmint.com/create-new-ext4-file-system-partition-in-linux/)
+Find the drive you want to format:
+```
+lsblk
+```
+Erase the partition tables with this command and enter `w`:
+```
+sudo fdisk /dev/sdX
+```
+Properly format it with `mkfs.ext4`:
+```
+mkfs.ext4 /dev/sdX 
+```
+## Mount the New Partition
+First create a mount point then mount the newly created ext4 filesystem:
+```
+mkdir /mnt/drive
+mount /dev/sdX /mnt/drive
+```
 
 
 
