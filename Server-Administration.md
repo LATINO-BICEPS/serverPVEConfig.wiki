@@ -67,18 +67,32 @@ lsblk
 ```
 Erase the partition tables with this command and enter `w`:
 ```
-sudo fdisk /dev/sdX
+sudo fdisk /dev/sda
 ```
 Properly format it with `mkfs.ext4`:
 ```
-mkfs.ext4 /dev/sdX 
+mkfs.ext4 /dev/sda
 ```
 ## Mount the New Partition
 First create a mount point then mount the newly created ext4 filesystem:
 ```
-mkdir /mnt/drive
-mount /dev/sdX /mnt/drive
+mkdir /mnt/sharedDrive
 ```
+```
+mount /dev/sda /mnt/sharedDrive
+```
+To automatically mount the filesystem at boot, put this at the bottom of `/etc/fstab`:
+```
+# <file system> <mount point> <type> <options> <dump> <pass>
+/dev/sda /mnt/sharedDrive ext4 defaults 0 0  
+```
+For more details, check out the [fstab wiki](https://help.ubuntu.com/community/Fstab).
 
-
+Alternatively, add an entry to root's crontab:
+```
+crontab -e
+```
+```
+@reboot mount /dev/sda /mnt/sharedDrive
+```
 
