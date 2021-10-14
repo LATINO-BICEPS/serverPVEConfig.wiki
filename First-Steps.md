@@ -60,6 +60,7 @@ Set Pageant to startup on boot:
 2) Copy and paste the shortcut of Pageant to the Startup directory
 
 ## Host
+
 Install the SSH Server.
 ```
 sudo apt install openssh-server
@@ -67,8 +68,17 @@ sudo apt install openssh-server
 Enable the SSH service.
 ```
 sudo service ssh enable
-sudo service ssh start
+sudo 
+service ssh start
 ```
+### Option 1
+Import the public keys directly from GitHub
+```
+ssh-copy-id-gh LATINO-BICEPS
+```
+
+### Option 2
+
 Paste the public key into authorized_keys in the user's home folder.
 ```
 sudo vim ~/.ssh/authorized_keys
@@ -90,6 +100,7 @@ sudo systemctl restart ssh sshd
 ```
 
 ## Configuring VSCode to Use SSH Keys
+
 With the extensionless exported OpenSSH Key file created on the client earlier. We need to configure VSCode to use it. 
 1) In VSCode, open the Command Palette with `Ctrl + Shift + P`
 2) Enter `Remote-SSH: Open SSH Configuration File` and edit it as follows
