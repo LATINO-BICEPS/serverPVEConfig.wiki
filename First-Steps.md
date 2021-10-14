@@ -40,9 +40,9 @@ void({ //Ext.Msg.show({
 ```
 systemctl restart pveproxy.service
 ```
-# Setup SSH
+# Seting Up SSH
 ## Client
-Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally. Then, add the private key to Pageant.
+Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally in `C:\Users\<user>\.ssh\sshKeys\<server>`. At the same time, export the private key as an OpenSSH key. Then, add the private key to Pageant.
 
 ## Host
 Install the SSH Server.
@@ -54,7 +54,6 @@ Enable the SSH service.
 sudo service ssh enable
 sudo service ssh start
 ```
-
 Paste the public key into authorized_keys in the user's home folder.
 ```
 sudo vim ~/.ssh/authorized_keys
@@ -74,6 +73,19 @@ Restart SSH
 ```
 sudo systemctl restart ssh sshd
 ```
+
+## Configuring VSCode to Use SSH Keys
+With the extensionless exported OpenSSH Key file created on the client earlier. We need to configure VSCode to use it. 
+1) In VSCode, open the Command Palette with `Ctrl + Shift + P`
+2) Enter `Remote-SSH: Open SSH Configuration File` and edit it as follows
+```
+# example config with proxmox as host
+Host Proxmox
+    HostName 192.168.1.10
+    User root
+    IdentityFile C:\Users\<user>\.ssh\sshKeys\pve\pvepriv
+```
+In case of remote connection errors `The process tried to write to a nonexistent pipe`, a solution would be to delete `config` and `known_hosts` under `C:\Users\<user>\.ssh\`. This is due to fingerprint mismatches caused by server reinstalls.
 
 # Change Time Zone on Ubuntu
 ```
