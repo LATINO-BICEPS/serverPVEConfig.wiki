@@ -96,7 +96,7 @@ crontab -e
 @reboot mount /dev/sda /mnt/sharedDrive
 ```
 
-# Decrease Power Usage and Monitoring Vitals
+# Decreasing Power Usage
 
 Monitor the current CPU frequency to verify if it will downclock later with the tweaks:
 ```
@@ -120,15 +120,11 @@ Set the preferred governor with the command below. Details on each governor is s
 cpupower frequency-set -g $governor
 ```
 
+# CPU Pinning
+> In short, CPU pinning is the process of pairing a Virtual CPU to a physical CPU. This is to make sure processes that run on a certain VCPU will be run on the physical CPU that you have determined. This can have its benefits. For example, if you have separate NUMA nodes you can keep your virtual machines on one node to ensure there is no unnecessary latency.
 
+Per [Passthrough Post](https://passthroughpo.st/cpu-pinning-benchmarks/). 
 
+Performance can be had in edge cases such as in gaming workloads. Otherwise, CPU Schedulers these days are quite good these days with little, if at all, performance loss between pinned & unpinned CPUs.
 
-
-
-## View CPU Temperatures
-```
-sudo apt install lm-sensors
-sudo sensors detect
-watch sudo sensors
-```
-Alternatively, S-TUI makes it pretty too
+Useful posts on CPU pinning: [Reddit comment](https://www.reddit.com/r/VFIO/comments/7tyaee/cpu_pinning_benchmarks/), [Proxmox specific CPU pinning thread](https://forum.proxmox.com/threads/cpu-pinning.67805/), [Taskset guide](https://linuxhint.com/use-taskset-command/)
