@@ -44,6 +44,21 @@ systemctl restart pveproxy.service
 ## Client
 Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally in `C:\Users\<user>\.ssh\sshKeys\<server>`. At the same time, export the private key as an OpenSSH key. Then, add the private key to Pageant.
 
+### Automatically Load SSH Keys on Startup
+Guide adapted from [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-use-pageant-to-streamline-ssh-key-authentication-with-putty)
+
+This is useful when there are multiple keys to be loaded in for convenience. In the properties menu of Pageant:
+
+![](https://assets.digitalocean.com/articles/pageant_putty/7.png)
+
+Edit the `Target` field to append the paths to the SSH keys outside of the quotation marks: 
+```
+"C:\Program Files\PuTTY\pageant.exe" C:\Users\colli\.ssh\sshKeys\pve\pvepriv.ppk C:\sshKey2
+```
+Set Pageant to startup on boot:
+1) Run `shell:startup` in `Run`
+2) Copy and paste the shortcut of Pageant to the Startup directory
+
 ## Host
 Install the SSH Server.
 ```
@@ -83,9 +98,9 @@ With the extensionless exported OpenSSH Key file created on the client earlier. 
 Host Proxmox
     HostName 192.168.1.10
     User root
-    IdentityFile C:\Users\<user>\.ssh\sshKeys\pve\pvepriv
+    IdentityFile C:\Users\colli\.ssh\sshKeys\pve\pvepriv
 ```
-In case of remote connection errors `The process tried to write to a nonexistent pipe`, a solution would be to delete `config` and `known_hosts` under `C:\Users\<user>\.ssh\`. This is due to fingerprint mismatches caused by server reinstalls.
+In case of remote connection errors `The process tried to write to a nonexistent pipe`, a solution would be to delete `config` and `known_hosts` under `C:\Users\colli\.ssh\`. This is due to fingerprint mismatches caused by server reinstalls.
 
 # Change Time Zone on Ubuntu
 ```
