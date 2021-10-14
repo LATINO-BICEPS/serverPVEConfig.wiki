@@ -50,7 +50,7 @@ dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 * Host Drivers: NVIDIA-Linux-x86_64-450.124-vgpu-kvm.run
 * Guest Drivers: 453.10-quadro-desktop-notebook-win10-64bit-international-whql.exe 
 
-## Dependencies
+## Dependencies 
 Install required dependencies first (Ensure that kernel headers match current version)
 ```
 apt-get -y install python3-pip dkms git pve-headers-5.4.140-1-pve
@@ -64,7 +64,7 @@ wget http://ftp.br.debian.org/debian/pool/main/m/mdevctl/mdevctl_0.81-1_all.deb
 ```
 dpkg -i mdevctl_0.81-1_all.deb
 ```
-## Installation
+## Installation 
 First `cd /opt` then clone the repository
 ```
 git clone https://github.com/DualCoder/vgpu_unlock.git 
