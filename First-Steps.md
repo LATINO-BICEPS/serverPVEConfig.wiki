@@ -49,7 +49,6 @@ Install the SSH Server.
 ```
 sudo apt install openssh-server
 ```
-
 Enable the SSH service.
 ```
 sudo service ssh enable
@@ -60,25 +59,20 @@ Paste the public key into authorized_keys in the user's home folder.
 ```
 sudo vim ~/.ssh/authorized_keys
 ```
-
 Set the appropriate permissions for both the directory and the file.
 ```
 chmod 644 ~/.ssh/authorized_keys
 chmod 700 ~/.ssh/
 ```
-Disable clear text passwords to login through SSH Keys only.
+Disable clear text passwords to login through SSH Keys only in `/etc/ssh/sshd_config`.
 ```
-sudo vim /etc/ssh/sshd_config
-```
-Modify these settings
-```
+# PermitRootLogin yes <-- change if necessary
 PasswordAuthentication no
 PubkeyAuthentication yes
 ```
 Restart SSH
 ```
-sudo systemctl restart ssh
-sudo systemctl restart sshd
+sudo systemctl restart ssh sshd
 ```
 
 # Change Time Zone on Ubuntu
