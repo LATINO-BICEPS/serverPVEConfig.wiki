@@ -1,4 +1,5 @@
 # Proxmox VE No-Subscription Repository
+
 For later reference check [Package Repositories](https://pve.proxmox.com/wiki/Package_Repositories).
 1. Append this line to `/etc/apt/sources.list`
 ```
@@ -13,9 +14,11 @@ deb http://download.proxmox.com/debian buster pve-no-subscription
 ```
 3. Update Proxmox Installation and Packages
 ```
-apt update && apt upgrade -y
+sudo apt update && sudo apt upgrade -y
 ```
-# Removing Proxmox Subscription Notice
+
+* # Removing Proxmox Subscription Notice
+
 Based off of [John's Guide](https://johnscs.com/remove-proxmox51-subscription-notice/).
 
 1. Enter the directory
@@ -40,11 +43,31 @@ void({ //Ext.Msg.show({
 ```
 systemctl restart pveproxy.service
 ```
-# Seting Up SSH
+
+# Add User to Sudoers
+
+Adapted from [Digital Ocean's Guide].
+Create a new user:
+```
+adduser username
+```
+Add user to the `sudo` group:
+```
+usermod -aG sudo username
+```
+Switch to the new user account:
+```
+su - username
+```
+
+# Setting Up SSH
+
 ## Client
+
 Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally in `C:\Users\<user>\.ssh\sshKeys\<server>`. At the same time, export the private key as an OpenSSH key. Then, add the private key to Pageant.
 
 ### Automatically Load SSH Keys on Startup
+
 Guide adapted from [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-use-pageant-to-streamline-ssh-key-authentication-with-putty)
 
 This is useful when there are multiple keys to be loaded in for convenience. In the properties menu of Pageant:
@@ -71,11 +94,18 @@ sudo service ssh enable
 sudo 
 service ssh start
 ```
+
 ### Option 1
-Import the public keys directly from GitHub
+
+Import the public keys directly from GitHub:
 ```
-ssh-copy-id-gh LATINO-BICEPS
+ssh-import-id-gh LATINO-BICEPS
 ```
+In Debian installs, `ssh-import-id-gh` is not available. Install the required package:
+```
+apt update && apt-get install -y ssh-import-id
+```
+Edit the `sshd_config` located in `/etc/ssh/sshd_config` as below to disable password login and enable SSH Key authentication if required.
 
 ### Option 2
 
@@ -114,6 +144,9 @@ Host Proxmox
 In case of remote connection errors `The process tried to write to a nonexistent pipe`, a solution would be to delete `config` and `known_hosts` under `C:\Users\colli\.ssh\`. This is due to fingerprint mismatches caused by server reinstalls.
 
 # Change Time Zone on Ubuntu
+
 ```
 sudo dpkg-reconfigure tzdata
 ```
+
+***
