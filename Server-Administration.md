@@ -16,7 +16,7 @@ To edit the lxc config directly:
 vim /etc/pve/lxc/100.conf
 ```
 
-### Setting Up SAMBA Server
+### Setting Up SAMBA Server in a CT
 Adapted from this [guide](https://www.techrepublic.com/article/how-to-create-a-samba-share-on-ubuntu-server-20-04/).
  
 With the `ubuntu-21.04-standard_21.04-1` template from earlier, give the CT at least 1.5GB of storage. Edit the `.conf` file:
@@ -96,3 +96,39 @@ crontab -e
 @reboot mount /dev/sda /mnt/sharedDrive
 ```
 
+# Decrease Power Usage and Monitoring Vitals
+
+Monitor the current CPU frequency to verify if it will downclock later with the tweaks:
+```
+watch grep \"cpu MHz\" /proc/cpuinfo
+```
+Alternatively, S-TUI does the same and even shows CPU temperature:
+```
+apt install -y s-tui
+s-tui
+```
+Install the utility for convenience:
+```
+sudo apt update && sudo apt install -y linux-cpupower 
+```
+List available profiles to choose from:
+```
+cpupower frequency-info
+```
+Set the preferred governor with the command below. Details on each governor is shown in [ArchWiki](https://wiki.archlinux.org/title/CPU_frequency_scaling#Scaling_governors):
+```
+cpupower frequency-set -g $governor
+```
+
+
+
+
+
+
+## View CPU Temperatures
+```
+sudo apt install lm-sensors
+sudo sensors detect
+watch sudo sensors
+```
+Alternatively, S-TUI makes it pretty too
