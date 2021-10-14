@@ -1,4 +1,4 @@
-# Proxmox VE No-Subscription Repository
+># Proxmox VE No-Subscription Repository
 
 For later reference check [Package Repositories](https://pve.proxmox.com/wiki/Package_Repositories).
 1. Append this line to `/etc/apt/sources.list`
@@ -17,7 +17,7 @@ deb http://download.proxmox.com/debian buster pve-no-subscription
 sudo apt update && sudo apt upgrade -y
 ```
 
-* # Removing Proxmox Subscription Notice
+># Removing Proxmox Subscription Notice
 
 Based off of [John's Guide](https://johnscs.com/remove-proxmox51-subscription-notice/).
 
@@ -44,7 +44,7 @@ void({ //Ext.Msg.show({
 systemctl restart pveproxy.service
 ```
 
-# Add User to Sudoers
+># Add User to Sudoers
 
 Adapted from [Digital Ocean's Guide].
 Create a new user:
@@ -60,15 +60,15 @@ Switch to the new user account:
 su - username
 ```
 
-# Setting Up SSH
+># Setting Up SSH
 
-## Client
+>## Client
 
 Generate an SSH key using PuTTYGen, copy the public key into the clipboard and save the private key locally in `C:\Users\<user>\.ssh\sshKeys\<server>`. At the same time, export the private key as an OpenSSH key. Then, add the private key to Pageant.
 
-### Automatically Load SSH Keys on Startup
+>### Automatically Load SSH Keys on Startup
 
-Guide adapted from [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-use-pageant-to-streamline-ssh-key-authentication-with-putty)
+Guide adapted from [Digital Ocean](https://www.digitalocean.com/community/tutorials/how-to-use-pageant-to-streamline-ssh-key-authentication-with-putty).
 
 This is useful when there are multiple keys to be loaded in for convenience. In the properties menu of Pageant:
 
@@ -82,7 +82,7 @@ Set Pageant to startup on boot:
 1) Run `shell:startup` in `Run`
 2) Copy and paste the shortcut of Pageant to the Startup directory
 
-## Host
+>## Host
 
 Install the SSH Server.
 ```
@@ -95,7 +95,7 @@ sudo
 service ssh start
 ```
 
-### Option 1
+>### Option 1
 
 Import the public keys directly from GitHub:
 ```
@@ -107,7 +107,7 @@ apt update && apt-get install -y ssh-import-id
 ```
 Edit the `sshd_config` located in `/etc/ssh/sshd_config` as below to disable password login and enable SSH Key authentication if required.
 
-### Option 2
+>### Option 2
 
 Paste the public key into authorized_keys in the user's home folder.
 ```
@@ -129,7 +129,7 @@ Restart SSH
 sudo systemctl restart ssh sshd
 ```
 
-## Configuring VSCode to Use SSH Keys
+>## Configuring VSCode to Use SSH Keys
 
 With the extensionless exported OpenSSH Key file created on the client earlier. We need to configure VSCode to use it. 
 1) In VSCode, open the Command Palette with `Ctrl + Shift + P`
@@ -143,7 +143,7 @@ Host Proxmox
 ```
 In case of remote connection errors `The process tried to write to a nonexistent pipe`, a solution would be to delete `config` and `known_hosts` under `C:\Users\colli\.ssh\`. This is due to fingerprint mismatches caused by server reinstalls.
 
-# Change Time Zone on Ubuntu
+># Change Time Zone on Ubuntu
 
 ```
 sudo dpkg-reconfigure tzdata
