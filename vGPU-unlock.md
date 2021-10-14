@@ -346,7 +346,11 @@ Refer to [the original license bypass script](https://github.com/KrutavShah/vGPU
 
 # Interesting Use Cases for vGPUs
 
+A list of tech I will do further writeups on down the line.
+
 * RDSH
 * RemoteApp
 * VMWare Horizon and [GPO Optimizations](https://www.stephenwagner.com/2021/05/01/vmware-horizon-view-gpo-optimizations/)
-* 
+* Parsec
+
+***
