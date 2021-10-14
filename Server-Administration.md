@@ -127,4 +127,4 @@ Per [Passthrough Post](https://passthroughpo.st/cpu-pinning-benchmarks/).
 
 Performance can be had in edge cases such as in gaming workloads. Otherwise, CPU Schedulers these days are quite good these days with little, if at all, performance loss between pinned & unpinned CPUs.
 
-Useful posts on CPU pinning: [Reddit comment](https://www.reddit.com/r/VFIO/comments/7tyaee/cpu_pinning_benchmarks/), [Proxmox specific CPU pinning thread](https://forum.proxmox.com/threads/cpu-pinning.67805/), [Taskset guide](https://linuxhint.com/use-taskset-command/)
+Useful resources on CPU pinning: [Reddit comment](https://www.reddit.com/r/VFIO/comments/7tyaee/cpu_pinning_benchmarks/), [Proxmox specific CPU pinning thread](https://forum.proxmox.com/threads/cpu-pinning.67805/), [Taskset guide](https://linuxhint.com/use-taskset-command/)

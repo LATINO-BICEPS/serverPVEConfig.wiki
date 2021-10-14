@@ -342,5 +342,11 @@ patch -p0 < ../nvidia-vgpu-vfio.patch
 # Custom Profiling
 Refer to [this](https://github.com/mbilker/vgpu_unlock-rs)
 # License Bypass
-Refer to [this](https://github.com/KrutavShah/vGPU_LicenseBypass).
-Or [this](https://github.com/QiuMike/vGPU_LicenseBypass/)
+Refer to [the original license bypass script](https://github.com/KrutavShah/vGPU_LicenseBypass) and [the modified license bypass script](https://github.com/QiuMike/vGPU_LicenseBypass/).
+
+# Interesting Use Cases for vGPUs
+
+* RDSH
+* RemoteApp
+* VMWare Horizon and [GPO Optimizations](https://www.stephenwagner.com/2021/05/01/vmware-horizon-view-gpo-optimizations/)
+* 
