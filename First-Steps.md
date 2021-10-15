@@ -46,7 +46,8 @@ systemctl restart pveproxy.service
 
 # Add User to Sudoers
 
-Adapted from [Digital Ocean's Guide].
+Adapted from [Digital Ocean's Guide](https://www.digitalocean.com/community/tutorials/how-to-create-a-sudo-user-on-ubuntu-quickstart).
+
 Create a new user:
 ```
 adduser username
