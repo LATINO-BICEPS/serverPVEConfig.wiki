@@ -293,7 +293,7 @@ Product (GP102) | Device ID
 Tesla P40 | 0x1b38
 Quadro P6000 | 0x1b30
 
->In case there is no Quadro equivalent from envytool's database, find your corresponding chip and cross-reference it in [here](https://download.nvidia.com/XFree86/Linux-x86_64/410.104/README/supportedchips.html). 
+>In case there is no Quadro equivalent from envytool's database, find your corresponding chip from [TechPowerUp](https://www.techpowerup.com/gpu-specs/) and cross-reference it in [here](https://download.nvidia.com/XFree86/Linux-x86_64/410.104/README/supportedchips.html). 
 
 ```
 # current config as mentioned again for convenience
