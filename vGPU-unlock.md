@@ -1,8 +1,17 @@
-***
 # References
-Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit), vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock), [Craft Computing's Video](https://www.youtube.com/watch?v=cPrOoeMxzu0&t=802s) and his [writeups](https://drive.google.com/drive/folders/15hGRYQGB69pES2GyUR9Q2zHVvEAVHxDa). Resources for download [here] (https://mega.nz/folder/xhxmFIwS#plgmwukDdylDAKUa_-qygg/folder/9xQyjBYZ). RHEL instructions on [setting up vGPU profiles](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/assembly_managing-gpu-devices-in-virtual-machines_configuring-and-managing-virtualization#proc_obtaining-nvidia-vgpu-information-about-your-system_assembly_managing-nvidia-vgpu-devices).
-***
+
+Based off of the [community wiki](https://docs.google.com/document/d/1pzrWJ9h-zANCtyqRgS7Vzla0Y8Ea2-5z2HEi4X75d2Q/edit), vGPU unlock [GitHub](https://github.com/DualCoder/vgpu_unlock), Craft Computing's [video](https://www.youtube.com/watch?v=cPrOoeMxzu0&t=802s) and his [writeups](https://drive.google.com/drive/folders/15hGRYQGB69pES2GyUR9Q2zHVvEAVHxDa). RHEL instructions on [setting up vGPU profiles](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_and_managing_virtualization/assembly_managing-gpu-devices-in-virtual-machines_configuring-and-managing-virtualization#proc_obtaining-nvidia-vgpu-information-about-your-system_assembly_managing-nvidia-vgpu-devices). _Resources_ for download [here](https://mega.nz/folder/xhxmFIwS#plgmwukDdylDAKUa_-qygg/folder/9xQyjBYZ).
+
+# Server Specifications Used in Guide
+* Ryzen 5 3600
+* ZOTAC GeForce® GTX 1080 Ti AMP Edition 11GB (Spoofed as Quadro P6000)
+* A-DATA XPG Gammix DDR4 16GB 3200MHz RAM
+* TUF B450M-PLUS GAMING
+* Host Drivers: NVIDIA-Linux-x86_64-450.124-vgpu-kvm.run
+* Guest Drivers: 453.10-quadro-desktop-notebook-win10-64bit-international-whql.exe 
+
 # BIOS Settings
+
 It should already be enabled but for clarity, these should be enabled:
 * Intel VT-x/AMD-V, virtualization support
 * IOMMU* (Intel VT-D/AMD-Vi/SR-IOV)
@@ -38,17 +47,8 @@ Check dmesg output to see if IOMMU is indeed enabled
 dmesg | grep -e DMAR -e IOMMU -e AMD-Vi
 ```
 
-***
 # Unlocking vGPU Functionality on Proxmox 6.4
 `uname -r` shows current kernel version of `5.4.140-1-pve`. Using `NVIDIA-Linux-x86_64-460.32.04-vgpu-kvm.run` drivers as well. Replace relevant variables as necessary. (Updated as of 10/11/21)
-
-## Server Specifications Used in Guide
-* Ryzen 5 3600
-* ZOTAC GeForce® GTX 1080 Ti AMP Edition 11GB (Spoofed as Quadro P6000)
-* A-DATA XPG Gammix DDR4 16GB 3200MHz RAM
-* TUF B450M-PLUS GAMING
-* Host Drivers: NVIDIA-Linux-x86_64-450.124-vgpu-kvm.run
-* Guest Drivers: 453.10-quadro-desktop-notebook-win10-64bit-international-whql.exe 
 
 ## Dependencies 
 Install required dependencies first (Ensure that kernel headers match current version)
