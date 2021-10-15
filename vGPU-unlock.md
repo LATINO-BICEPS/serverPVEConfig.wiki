@@ -372,6 +372,9 @@ pci_id = 0x1b3811f3
 ```
 Refer to this [chat](https://discord.com/channels/829786927829745685/829786927829745688/896277607593693184)
 
+Useful `nvidia-smi` [Queries](https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries)
+
+Monitoring framebuffer for vGPU [documentation](https://enterprise-support.nvidia.com/s/article/Monitoring-the-framebuffer-for-NVIDIA-GRID-vGPU-and-GPU-passthrough)
 
 # License Bypass
 
@@ -389,3 +392,10 @@ A list of tech I will do further writeups on down the line.
 
 
 ***
+# Similar Technologies
+
+Likewise, info dump for now.
+
+EEVBlog thread on Hacking NVCards to Quadro counterpart [#1](https://www.eevblog.com/forum/general-computing/hacking-nvidia-cards-into-their-professional-counterparts/1500/) and [#2](https://www.eevblog.com/forum/general-computing/hacking-nvidia-cards-into-their-professional-counterparts/1475/).
+
+GPU-P [guide](https://www.reddit.com/r/sysadmin/comments/jym8xz/gpu_partitioning_is_finally_possible_in_hyperv/).
