@@ -1,5 +1,4 @@
-# VMs and CTs Configuration
-## CTs
+# CTs
 Adapted from [Proxmox Wiki](https://pve.proxmox.com/wiki/Linux_Container#pct_container_images).
 
 To create containers, we need to look for a specific template:
@@ -16,7 +15,8 @@ To edit the lxc config directly:
 vim /etc/pve/lxc/100.conf
 ```
 
-### Setting Up SAMBA Server in a CT
+## Setting Up SAMBA Server in a CT
+
 Adapted from this [guide](https://www.techrepublic.com/article/how-to-create-a-samba-share-on-ubuntu-server-20-04/).
  
 With the `ubuntu-21.04-standard_21.04-1` template from earlier, give the CT at least 1.5GB of storage. Edit the `.conf` file:
@@ -58,8 +58,19 @@ Finally, restart the `smbd` service:
 ```
 systemctl restart smbd
 ```
-***
+
+# VMs
+
+Configuration file is in ` /etc/pve/qemu-server/100.conf`.
+
+## Cloning VMs
+
+For Windows VMs in particular, `sysprep` is required to remove the SID
+
+Linux VMs are much simpler. Update hosts and hostname, and /etc/network/interfaces, reboot. A deploy script could be made with a QnA in bash with user.
+
 # Format New Ext4 Partition
+
 Adapted from this [guide](https://www.tecmint.com/create-new-ext4-file-system-partition-in-linux/)
 Find the drive you want to format:
 ```
@@ -73,7 +84,9 @@ Properly format it with `mkfs.ext4`:
 ```
 mkfs.ext4 /dev/sda
 ```
+
 ## Mount the New Partition
+
 First create a mount point then mount the newly created ext4 filesystem:
 ```
 mkdir /mnt/sharedDrive
@@ -121,6 +134,7 @@ cpupower frequency-set -g $governor
 ```
 
 # CPU Pinning
+
 > In short, CPU pinning is the process of pairing a Virtual CPU to a physical CPU. This is to make sure processes that run on a certain VCPU will be run on the physical CPU that you have determined. This can have its benefits. For example, if you have separate NUMA nodes you can keep your virtual machines on one node to ensure there is no unnecessary latency.
 
 Per [Passthrough Post](https://passthroughpo.st/cpu-pinning-benchmarks/). 
