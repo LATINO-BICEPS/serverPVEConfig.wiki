@@ -293,6 +293,8 @@ Product (GP102) | Device ID
 Tesla P40 | 0x1b38
 Quadro P6000 | 0x1b30
 
+>In case there is no Quadro equivalent from envytool's database, find your corresponding chip and cross-reference it in [here](https://download.nvidia.com/XFree86/Linux-x86_64/410.104/README/supportedchips.html). 
+
 ```
 # current config as mentioned again for convenience
 VM1: 1c1f3da7-b3c2-48f5-b948-9635f6797cad
@@ -311,7 +313,7 @@ args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/d
 # spoofed into a Quadro P6000 into VM2 (UUID: b24bb001-5f03-4e94-a5c6-63488b8adbb9)
 args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/devices/b24bb001-5f03-4e94-a5c6-63488b8adbb9,display=off,id=hostpci0.0,bus=ich9-pcie-port-1,addr=0x0.0,x-pci-device-id=0x1b30' -uuid b24bb001-5f03-4e94-a5c6-63488b8adbb9
 ```
-Simply install the Quadro P6000 drivers [here](), set "Display" = none in Proxmox and you're done!
+Simply install the Quadro P6000 drivers [here](), set `Display = none` in Proxmox and you're done!
 
 
 ***
@@ -339,9 +341,40 @@ patch -p0 < ../nv-frontend.patch
 patch -p0 < ../nvidia-vgpu-vfio.patch
 ```
 ***
+
 # Custom Profiling
+Will do a full writeup eventually. It will be all info dump in the meantime.
+
 Refer to [this](https://github.com/mbilker/vgpu_unlock-rs)
+
+VMs won't fail to start if `systemctl restart nvidia-vgpu-mgr.service` is issued as long as the VMs are shutdown first.
+
+`cat /etc/vgpu_unlock/profile_override.toml`
+```
+# big thanks to Felix on the vGPU discord
+# modifiable framebuffer and vram 
+
+[profile.nvidia-55]
+features = "GRID-vGaming,8.0"
+num_displays = 1
+display_width = 1920
+display_height = 1080
+max_pixels = 2073600
+cuda_enabled = 1
+frl_enabled = 0
+license_type = "NVIDIA vGaming"
+
+[mdev.3155b8a0-02e8-4bdc-b217-805d7d83ffdd]
+gpu_type = 57
+card_name = "GRID P40-4A"
+framebuffer = 0xec000000
+pci_id = 0x1b3811f3
+```
+Refer to this [chat](https://discord.com/channels/829786927829745685/829786927829745688/896277607593693184)
+
+
 # License Bypass
+
 Refer to [the original license bypass script](https://github.com/KrutavShah/vGPU_LicenseBypass) and [the modified license bypass script](https://github.com/QiuMike/vGPU_LicenseBypass/).
 
 # Interesting Use Cases for vGPUs
@@ -352,5 +385,7 @@ A list of tech I will do further writeups on down the line.
 * RemoteApp
 * VMWare Horizon and [GPO Optimizations](https://www.stephenwagner.com/2021/05/01/vmware-horizon-view-gpo-optimizations/)
 * Parsec
+
+
 
 ***
