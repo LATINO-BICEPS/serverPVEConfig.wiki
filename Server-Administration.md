@@ -139,6 +139,17 @@ sudo chmod 600 /etc/win-credentials
 sudo mount /mnt/<share>
 ```
 
+# Windows
+
+## Autologin on Boot
+
+Open `regedit` and navigate to:
+```
+HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\PasswordLess\Device
+```
+Look for the key `DevicePasswordLessBuildVersion` and change the value to 0. If it is not there, add `DWORD (32-bit) Value` to create your own entry.
+
+
 # Decreasing Power Usage
 
 Monitor the current CPU frequency to verify if it will downclock later with the tweaks:
