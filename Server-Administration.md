@@ -120,11 +120,23 @@ Create a directory in `/mnt` and mount it:
 ```
 sudo mount -t cifs -o user=<user> //<host>/<share> /mnt/<share>
 ```
-## Mounting at boot
+## Mounting at Boot
 
 Add the entry to `/etc/fstab`. Refer to [Mounting a New Partition](#mount-the-new-partition) for more details on `fstab`:
 ```
-//<host>/<share> cifs user=<user>,pass=<passw> 0 0
+# snippet from https://linuxize.com/post/how-to-mount-cifs-windows-share-on-linux/
+//<host>/<share> /mnt/<share> cifs credentials=/etc/win-credentials,file_mode=0755,dir_mode=0755 0 0
+```
+For the sake of security, use a credentials file for authentication. In `/etc/win-credentials`:
+```
+username: <user>
+password: <pass>
+```
+Apply the correct permissions and mount the share:
+```
+sudo chmod 600 /etc/win-credentials
+sudo chmod 600 /etc/win-credentials
+sudo mount /mnt/<share>
 ```
 
 # Decreasing Power Usage
