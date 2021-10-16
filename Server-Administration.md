@@ -125,7 +125,7 @@ sudo mount -t cifs -o user=<user> //<host>/<share> /mnt/<share>
 Add the entry to `/etc/fstab`. Refer to [Mounting a New Partition](#mount-the-new-partition) for more details on `fstab`:
 ```
 # snippet from https://linuxize.com/post/how-to-mount-cifs-windows-share-on-linux/
-//<host>/<share> /mnt/<share> cifs credentials=/etc/win-credentials,file_mode=0755,dir_mode=0755 0 0
+//<host>/<share> /mnt/<share> cifs credentials=/etc/.smbCred 0 0
 ```
 For the sake of security, use a credentials file for authentication. In `/etc/win-credentials`:
 ```
@@ -134,8 +134,8 @@ password: <pass>
 ```
 Apply the correct permissions and mount the share:
 ```
-sudo chown root: /etc/win-credentials
-sudo chmod 600 /etc/win-credentials
+sudo chown root: /etc/.smbCred
+sudo chmod 600 /etc/.smbCred
 sudo mount /mnt/<share>
 ```
 
