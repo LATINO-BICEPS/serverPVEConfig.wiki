@@ -109,6 +109,24 @@ crontab -e
 @reboot mount /dev/sda /mnt/sharedDrive
 ```
 
+# Mounting SMB Share
+Courtesy of [Zadara Storage](https://support.zadarastorage.com/hc/en-us/articles/213024986-How-to-Mount-a-SMB-Share-in-Ubuntu).
+
+Install necessary packages:
+```
+sudo apt-get install cifs-utils
+```
+Create a directory in `/mnt` and mount it:
+```
+sudo mount -t cifs -o user=<user> //<host>/<share> /mnt/<share>
+```
+## Mounting at boot
+
+Add the entry to `/etc/fstab`. Refer to [Mounting a New Partition](#mount-the-new-partition) for more details on `fstab`:
+```
+//<host>/<share> cifs user=<user>,pass=<passw> 0 0
+```
+
 # Decreasing Power Usage
 
 Monitor the current CPU frequency to verify if it will downclock later with the tweaks:
