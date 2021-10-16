@@ -134,7 +134,7 @@ password: <pass>
 ```
 Apply the correct permissions and mount the share:
 ```
-sudo chmod 600 /etc/win-credentials
+sudo chown root: /etc/win-credentials
 sudo chmod 600 /etc/win-credentials
 sudo mount /mnt/<share>
 ```
