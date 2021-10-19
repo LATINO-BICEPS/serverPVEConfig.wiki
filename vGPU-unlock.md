@@ -316,6 +316,20 @@ args: -cpu 'host,-hypervisor,kvm=off' -device 'vfio-pci,sysfsdev=/sys/bus/mdev/d
 Simply install the Quadro P6000 drivers [here](), set `Display = none` in Proxmox and you're done!
 
 
+# Option 2 w/ Licensing
+
+Official Nvidia [Documentation](https://docs.nvidia.com/grid/ls/latest/grid-license-server-user-guide/index.html#installing-nvidia-grid-license-server-linux)
+```
+sudo groupadd tomcat
+```
+```
+useradd -d /usr/share/tomcat -g tomcat -M -s /bin/false tomcat
+```
+sudo mkdir -p /usr/share/tomcat
+```
+
+
+
 ***
 # Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
 Quick note, this is an incomplete guide as I never got this to work. Instead I reverted back to working on Proxmox 6.4. This section is kept for the sake of documentation.
@@ -388,7 +402,7 @@ A list of tech I will do further writeups on down the line.
 * RemoteApp
 * VMWare Horizon and [GPO Optimizations](https://www.stephenwagner.com/2021/05/01/vmware-horizon-view-gpo-optimizations/)
 * Parsec
-
+* [Looking Glass](https://looking-glass.io/docs/stable/install/#client)
 
 
 ***

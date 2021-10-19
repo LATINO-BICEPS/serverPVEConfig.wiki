@@ -69,6 +69,10 @@ For Windows VMs in particular, `sysprep` is required to remove the SID
 
 Linux VMs are much simpler. Update hosts and hostname, and /etc/network/interfaces, reboot. A deploy script could be made with a QnA in bash with user.
 
+## List IOMMU Groups
+```
+dmesg |egrep group |awk '{print $NF" "$0}' |sort -n
+```
 # Format New Ext4 Partition
 
 Adapted from this [guide](https://www.tecmint.com/create-new-ext4-file-system-partition-in-linux/)
