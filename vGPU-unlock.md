@@ -321,14 +321,9 @@ Simply install the Quadro P6000 drivers [here](), set `Display = none` in Proxmo
 Official Nvidia [Documentation](https://docs.nvidia.com/grid/ls/latest/grid-license-server-user-guide/index.html#installing-nvidia-grid-license-server-linux)
 ```
 sudo groupadd tomcat
-```
-```
 useradd -d /usr/share/tomcat -g tomcat -M -s /bin/false tomcat
-```
 sudo mkdir -p /usr/share/tomcat
 ```
-
-
 
 ***
 # Unlocking vGPU Functionality on Proxmox 7.0 (INCOMPLETE)
@@ -364,6 +359,7 @@ Refer to [this](https://github.com/mbilker/vgpu_unlock-rs)
 VMs won't fail to start if `systemctl restart nvidia-vgpu-mgr.service` is issued as long as the VMs are shutdown first.
 
 `cat /etc/vgpu_unlock/profile_override.toml`
+
 ```
 # big thanks to Felix on the vGPU discord
 # modifiable framebuffer and vram 
@@ -384,6 +380,7 @@ card_name = "GRID P40-4A"
 framebuffer = 0xec000000
 pci_id = 0x1b3811f3
 ```
+
 Refer to this [chat](https://discord.com/channels/829786927829745685/829786927829745688/896277607593693184)
 
 Useful `nvidia-smi` [Queries](https://nvidia.custhelp.com/app/answers/detail/a_id/3751/~/useful-nvidia-smi-queries)
